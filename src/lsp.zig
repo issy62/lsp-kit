@@ -1289,12 +1289,12 @@ pub fn ThreadSafeTransport(config: ThreadSafeTransportConfig) type {
         }
 
         const in_mutex_init = if (config.thread_safe_read)
-            config.MutexType{}
+            config.MutexType{ .state = .init(.unlocked) }
         else
             DummyMutex{};
 
         const out_mutex_init = if (config.thread_safe_write)
-            config.MutexType{}
+            config.MutexType{ .state = .init(.unlocked) }
         else
             DummyMutex{};
 
